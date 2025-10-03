@@ -12,6 +12,15 @@ public class ProfessionalSkill extends LesEenheid {
         this.gehaald = gehaald;
     }
 
+    public ProfessionalSkill(String naam, int ects, int studiejaar) {
+        this(DEFAULT_GEHAALD, naam, ects, studiejaar);
+    }
+
+    @Override
+    public boolean isAfgerond() {
+        return gehaald;
+    }
+
     @Override
     public String toString() {
         return String.format("%s, %s gehaald",

@@ -12,8 +12,21 @@ public class Vak extends LesEenheid {
         this.cijfer = cijfer;
     }
 
+    public Vak(String naam, int ects, int studiejaar) {
+        this(DEFAULT_CIJFER, naam, ects, studiejaar);
+    }
+
+    @Override
+    public boolean isAfgerond() {
+        return isVoldoende(this.cijfer);
+    }
+
     @Override
     public String toString() {
         return String.format("%s, cijfer %s", super.toString(), this.cijfer);
+    }
+
+    public void setCijfer(double cijfer) {
+        this.cijfer = cijfer;
     }
 }
